@@ -29,7 +29,7 @@
           {{ with .Params.tags }}
           {{ range . }}
           <div class="p-1 align-middle">
-            <a href="/tags/{{ . | urlize }}">
+            <a href="/tags/{{ . | urlize }}/">
               <div class="badge rounded-pill tag-pill">{{ replace . " " "</br>" | safeHTML }}</div>
             </a>
           </div>
