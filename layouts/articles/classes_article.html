@@ -4,7 +4,7 @@
 {{ define "main" }}
 <div class="container-fluid">
     <div class="row">
-        <p><a href="/articles">Tutte le news</a></p>
+        <p><a href="{{ "articles/" | relURL }}">Tutte le news</a></p>
     </div>
     <div class="row mb-2">
         <div class="col-12 col-lg-8">
@@ -20,7 +20,7 @@
                     {{ with .Params.tags }}
                     {{ range . }}
                     <div class="p-1">
-                        <a href="/tags/{{ . | urlize }}"><span class="badge rounded-pill tag-pill">
+                        <a href="{{ printf "tags/%s/" (. | urlize) | relURL }}"><span class="badge rounded-pill tag-pill">
                                 {{.}}
                             </span></a>
                     </div>

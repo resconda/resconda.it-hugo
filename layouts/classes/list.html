@@ -4,7 +4,7 @@
 {{ define "main" }}
 <div class="container-fluid">
     <div>
-        <p><a href="/classes">Tutte le classi energetiche</a></p>
+        <p><a href="{{ "classes/" | relURL }}">Tutte le classi energetiche</a></p>
     </div>
     <div>
         <span class="site-title align-middle">Classe</span> {{ partial "tag_svg" (dict "label" .Title "extra_class" "fill" "width" "10rem" ) }}

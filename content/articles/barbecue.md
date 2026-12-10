@@ -93,7 +93,7 @@ tofu e legumi da un altro, vede la soluzione veg consumare molta meno
 energia, quasi trenta volte meno rispetto alla controparte carnivora.**
 
 Il fedele lettore rescondiano non si sarà sorpreso nell'osservare
-([ancora una volta](/impatto-ambientale-a-la-carte-riso-o-cotoletta/))
+([ancora una volta](/articles/impatto-ambientale-a-la-carte-riso-o-cotoletta/))
 che la materia prima dei cibi considerati ha un peso energetico molto
 superiore rispetto alla loro cottura.
     
