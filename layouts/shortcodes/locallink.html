@@ -1,6 +1,12 @@
 {{/* REQUIRED */}}
-{{$href:= strings.TrimLeft "/" (.Get "href")}}
+{{- $raw := .Get "href" -}}
 {{/* OPTIONAL */}}
-{{$target := default "_blank" (.Get "target") }}
+{{- $target := default "_blank" (.Get "target") -}}
 {{/* END */}}
-<a href={{ relURL $href }} target={{ $target }}>{{ .Inner | markdownify }}</a>
+{{- /* Se href indica una pagina del sito, usa il suo indirizzo canonico (con barra finale, nessun reindirizzamento).
+       Funziona con o senza barra iniziale/finale e con o senza ".md". */ -}}
+{{- $path := $raw | strings.TrimPrefix "/" | strings.TrimSuffix "/" | strings.TrimSuffix ".md" -}}
+{{- $url := "" -}}
+{{- with site.GetPage (printf "/%s" $path) }}{{ $url = .RelPermalink }}{{ end -}}
+{{- if not $url }}{{ $url = relURL (strings.TrimLeft "/" $raw) }}{{ end -}}
+<a href="{{ $url }}" target="{{ $target }}">{{ .Inner | markdownify }}</a>

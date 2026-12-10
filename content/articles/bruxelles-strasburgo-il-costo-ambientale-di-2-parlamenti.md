@@ -89,6 +89,6 @@ Se poi il Parlamento fosse uno solo...
 Da notare che il trasporto su camion delle "*cantines*" pesa per solo il
 3% dell'energia spesa, la maggior parte è della carta stampata che,
 [come abbiamo già avuto modo di
-contabilizzare](/e-i-libri-il-costo-energetico-della-lettura/),
+contabilizzare](/articles/e-i-libri-il-costo-energetico-della-lettura/),
 è uno dei prodotti di uso quotidiano con il più alto costo energetico.
     
