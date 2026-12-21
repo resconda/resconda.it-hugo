@@ -23,12 +23,12 @@
 {{ end }}
 {{ $paginator := .Paginate $pages }}
 <div class="container-fluid">
-  {{ partial "news_filters.html" (dict "cat" $cat) }}
   <div class="row justify-content-center">
     <div class="col col-12 col-xl-6">
       {{ partial "search_bar.html" . }}
     </div>
   </div>
+  {{ partial "news_filters.html" (dict "cat" $cat) }}
   <div class="row mb-4">
     <div class="text-center" id="search_results_info">
       <div class="spinner-border d-none" role="status">
