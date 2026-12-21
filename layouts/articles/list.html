@@ -2,7 +2,28 @@
 <div></div>
 {{ end }}
 {{ define "main" }}
+{{- /* Categoria della pagina: "tutto" (/articles/), "pillole", "spuntini" o "links".
+       Si imposta con il parametro "categoria" nel front matter dell'_index.md della sezione. */ -}}
+{{ $cat := .Params.categoria | default "tutto" }}
+{{- /* Elenco articoli filtrato per categoria. Va costruito qui, PRIMA del primo
+       "_internal/pagination.html": quel template usa .Paginator, che altrimenti verrebbe
+       creato sulle sole pagine della sezione. Tutti gli articoli = stessa raccolta di
+       /index.json e della ricerca; la categoria si ricava dal percorso del file.
+       Dimensione pagina: quella predefinita di Hugo (10), come oggi. */ -}}
+{{ $all := where site.RegularPages "Section" "in" (slice "articles" "spuntini") }}
+{{ $pages := $all }}
+{{ if eq $cat "links" }}
+  {{ $pages = where $all "Path" "like" "^/articles/links/" }}
+{{ else if eq $cat "spuntini" }}
+  {{ $pages = where $all "Path" "like" "^/articles/spuntini/" }}
+{{ else if eq $cat "pillole" }}
+  {{ $links := where $all "Path" "like" "^/articles/links/" }}
+  {{ $spuntini := where $all "Path" "like" "^/articles/spuntini/" }}
+  {{ $pages = complement $links $spuntini $all }}
+{{ end }}
+{{ $paginator := .Paginate $pages }}
 <div class="container-fluid">
+  {{ partial "news_filters.html" (dict "cat" $cat) }}
   <div class="row justify-content-center">
     <div class="col col-12 col-xl-6">
       {{ partial "search_bar.html" . }}
@@ -58,8 +79,6 @@
   <!-- list template -->
   {{ template "_internal/pagination.html" . }}
   <div class="row row-cols-1 row-cols-md-2 g-4 pb-2">
-    {{ $pages := .RegularPages }}
-    {{ $paginator := .Paginate $pages.ByDate.Reverse 16 }}
     {{ range $paginator.Pages }}
       {{ partial "article_preview_list_item.html" . }}
     {{ end }}

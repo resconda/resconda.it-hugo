@@ -23,5 +23,9 @@
     <div class="position-absolute" style="top: 1rem; right: 1rem">
         <i class="fa-solid fa-cookie-bite fa-xl" title="spuntini"></i>
     </div>
+    {{ else if strings.HasPrefix .Path "/articles/links/" }}
+    <div class="position-absolute" style="top: 1rem; right: 1rem">
+        <i class="fa-solid fa-link fa-xl" title="links"></i>
+    </div>
     {{ end }}
 </div>
