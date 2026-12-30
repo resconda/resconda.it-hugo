@@ -1,0 +1,14 @@
+{{- /* Selettore di categoria in cima alla pagina News.
+       Parametro: dict "cat" (tutto | pillole | spuntini | links).
+       "Pillole" = tutto ciò che non è spuntino né link. */ -}}
+{{ $cat := .cat }}
+<nav class="d-flex flex-wrap justify-content-center gap-2 mb-3" aria-label="Categorie">
+  {{ range (slice
+      (dict "key" "tutto" "label" "Tutto" "url" "articles/")
+      (dict "key" "pillole" "label" "Pillole" "url" "articles/pillole/")
+      (dict "key" "spuntini" "label" "Spuntini" "url" "articles/spuntini/")
+      (dict "key" "links" "label" "Links" "url" "articles/links/")) }}
+    <a class="btn btn-sm rounded-pill {{ if eq $cat .key }}btn-secondary{{ else }}btn-outline-secondary{{ end }}"
+       href="{{ .url | relURL }}"{{ if eq $cat .key }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{ end }}
+</nav>

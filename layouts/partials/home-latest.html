@@ -2,6 +2,8 @@
      Gli articoli esistono solo in italiano: anche la home inglese mostra quelli del sito italiano. -->
 {{ $itSite := index hugo.Sites 0 }}
 {{ $latest := where (where $itSite.RegularPages "Section" "articles") "Draft" false }}
+{{- /* i "Links" (content/articles/links/) non compaiono tra le ultime pillole in home */}}
+{{ $latest = complement (where $latest "Path" "like" "^/articles/links/") $latest }}
 {{ $latest = $latest.ByDate.Reverse | first 6 }}
 <section id="latest-articles">
     <h2 class="band-title">{{ i18n "home_latest_title" }}</h2>
